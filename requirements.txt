@@ -1,0 +1,4 @@
+aiogram
+aiosqlite
+faster_whisper
+gigachat

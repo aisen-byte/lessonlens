@@ -1,0 +1,6 @@
+config.py
+__pycache__/**/*
+.vscode/**/*
+handlers/**/__pycache__/**/*
+services/**/__pycache__/**/*
+venv/**/*
