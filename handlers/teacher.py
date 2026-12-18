@@ -55,7 +55,12 @@ async def my_lessons(message: Message): #вытаскивает из lessons.db 
 async def handle_audio(message: Message, bot: Bot):
     status_msg = await message.answer("Скачиваю аудио и запускаю распознавание речи...") #отправляет индикатор,
     #чтобы пользователь видел, что бот не завис, а работает
-    
+    file_obj = message.voice if message.voice else message.audio
+    if file_obj.file_size > 20 * 1024 * 1024:
+        await status_msg.edit_text("⚠️ Файл слишком большой (лимит Telegram Bot API — 20 МБ). Загрузите фрагмент урока до 15 минут.")
+        return
+
+
     os.makedirs("temp", exist_ok=True)
     file_id = message.voice.file_id if message.voice else message.audio.file_id #достаёт id файла независимо от того,
     #записано ли это голосовое прямо в тг или прикреплен готовый аудиофайл

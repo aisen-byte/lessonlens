@@ -37,7 +37,11 @@ async def generate_reports(text: str, wpm: int, total_paraziti: int, found_paraz
 # эт промпт
 
     async with GigaChat(credentials=api_token, verify_ssl_certs=False) as giga:
-        response = await giga.achat(prompt)
+        models_info = await giga.aget_models()
+        available_model = models_info.data[0].id_
+        response = await giga.achat({"model": available_model, "messages": [{"role": "user", "content": prompt}]})
+
+
 
     raw = response.choices[0].message.content #чистый овтет
     parts = raw.split("===") #разделятор

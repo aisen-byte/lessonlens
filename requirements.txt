@@ -2,3 +2,4 @@ aiogram
 aiosqlite
 faster_whisper
 gigachat
+av=14.0.1
